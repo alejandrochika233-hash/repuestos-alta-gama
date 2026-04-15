@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury & China Parts | Expertos en Detalles</title>
+    
+    <style>
+        /* --- CSS: DISEÑO Y ESTÉTICA --- */
+        :root {
+            --azul-oscuro: #0a192f;
+            --azul-acento: #172a45;
+            --dorado-suave: #64ffda; /* Un toque de contraste para elegancia */
+            --blanco: #ffffff;
+            --gris-claro: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            background-color: var(--blanco);
+            color: var(--azul-oscuro);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        header {
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; }
+        .logo span { color: var(--dorado-suave); }
+
+        /* Sección Principal (Hero) */
+        .hero {
+            background: linear-gradient(rgba(10, 25, 47, 0.9), rgba(10, 25, 47, 0.9));
+            color: white;
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; }
+
+        /* Contenedor de Productos */
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 60px 10%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Tarjetas de Producto */
+        .product-card {
+            border: 1px solid #e1e1e1;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: white;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--azul-oscuro);
+            box-shadow: 0 15px 30px rgba(10, 25, 47, 0.1);
+        }
+
+        .icon-box {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--azul-oscuro);
+        }
+
+        .product-card h3 { margin: 15px 0; font-size: 1.3rem; }
+
+        .btn-details {
+            background-color: var(--azul-oscuro);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-details:hover { background-color: #1a365d; }
+
+        /* VENTANA EMERGENTE (MODAL) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 20px;
+            position: relative;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 25px; top: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close-btn:hover { color: var(--azul-oscuro); }
+
+        #modalTitle { color: var(--azul-oscuro); margin-top: 0; }
+        .price-tag { 
+            font-size: 1.5rem; 
+            color: #27ae60; 
+            font-weight: bold; 
+            margin: 20px 0; 
+        }
+
+        .buy-now {
+            width: 100%;
+            padding: 15px;
+            background: var(--azul-oscuro);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">LUXURY<span>CHINESE</span></div>
+        <div>Piezas Genuinas</div>
+    </header>
+
+    <section class="hero">
+        <h1>Excelencia en cada Repuesto</h1>
+        <p>Seleccionamos cuidadosamente cada pieza para que tu única preocupación sea disfrutar el camino.</p>
+    </section>
+
+    <main class="catalog">
+        <div class="product-card" onclick="openDetails('Amortiguadores Premium', 'Diseñados para absorber el impacto en las carreteras más exigentes. Compatibles con BMW, Audi y Mercedes.', '$450.00')">
+            <div class="icon-box">⚙️</div>
+            <h3>Amortiguadores</h3>
+            <button class="btn-details">Ver Detalles</button>
+        </div>
+
+        <div class="product-card" onclick="openDetails('Kit de Filtros Chery/BYD', 'Mantenimiento preventivo completo con estándares de fábrica. Incluye aceite, aire y combustible.', '$85.00')">
+            <div class="icon-box">🔋</div>
+            <h3>Kit de Filtros</h3>
+            <button class="btn-details">Ver Detalles</button>
+        </div>
+
+        <div class="product-card" onclick="openDetails('Faros LED Inteligentes', 'Iluminación de alta definición para modelos de alta gama. Tecnología de haz adaptativo.', '$1,100.00')">
+            <div class="icon-box">💡</div>
+            <h3>Faros LED</h3>
+            <button class="btn-details">Ver Detalles</button>
+        </div>
+    </main>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeDetails()">&times;</span>
+            <h2 id="modalTitle">Nombre del Producto</h2>
+            <hr>
+            <p id="modalDescription">Descripción detallada aquí...</p>
+            <div id="modalPrice" class="price-tag"></div>
+            <button class="buy-now">Solicitar Asesoría Personalizada</button>
+        </div>
+    </div>
+
+    <script>
+        /* --- JAVASCRIPT: LÓGICA DE INTERACCIÓN --- */
+        const modal = document.getElementById("infoModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalDesc = document.getElementById("modalDescription");
+        const modalPrice = document.getElementById("modalPrice");
+
+        function openDetails(name, desc, price) {
+            modalTitle.innerText = name;
+            modalDesc.innerText = desc;
+            modalPrice.innerText = price;
+            modal.style.display = "block";
+        }
+
+        function closeDetails() {
+            modal.style.display = "none";
+        }
+
+        // Cerrar si el usuario hace clic fuera de la caja blanca
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeDetails();
+            }
+        }
+    </script>
+
+</body>
+</html>
